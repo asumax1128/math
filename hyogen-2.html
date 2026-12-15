@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <title>数学C 第5章 1 データの表現方法の工夫（2） 自習ページ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=STIX+Two+Math&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f4f7f5;
+        --surface:#ffffff;
+        --surface2:#eef4f1;
+        --ink:#1d2a26;
+        --ink-soft:#43554e;
+        --line:#cfddd6;
+        --accent:#0e7a5f;
+        --accent-deep:#0a5c48;
+        --accent-soft:#e2f2ec;
+        --blue:#1f6fb4;
+        --orange:#d96c1e;
+        --hint-bg:#fff6cf;
+        --hint-line:#e3c84e;
+        --hint-ink:#4d4210;
+        --ans-bg:#e6f6ea;
+        --ans-line:#4caf6d;
+        --ans-ink:#14401f;
+        --bar-bg:rgba(255,255,255,.94);
+        --shadow:0 2px 10px rgba(20,50,40,.08);
+        --arrow-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 6 H90 M82 1.5 L91 6 L82 10.5' stroke='%231d2a26' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#101714;
+          --surface:#1a2420;
+          --surface2:#22302a;
+          --ink:#e8f0ec;
+          --ink-soft:#b3c4bc;
+          --line:#3a4a43;
+          --accent:#3cb894;
+          --accent-deep:#8fd8c0;
+          --accent-soft:#1d332b;
+          --blue:#6cb2e8;
+          --orange:#f09a4e;
+          --hint-bg:#3d3617;
+          --hint-line:#a68e2e;
+          --hint-ink:#f5e9bd;
+          --ans-bg:#17301e;
+          --ans-line:#3f9957;
+          --ans-ink:#c9eed2;
+          --bar-bg:rgba(20,28,24,.94);
+          --shadow:0 2px 10px rgba(0,0,0,.4);
+          --arrow-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 6 H90 M82 1.5 L91 6 L82 10.5' stroke='%23e8f0ec' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"STIX Two Math","Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+        line-height:1.85; font-size:16px;
+        padding-bottom:118px;
+      }
+      .wrap{max-width:780px;margin:0 auto;padding:0 16px 8px}
+
+      /* ---------- ヘッダー ---------- */
+      header{padding:26px 0 6px}
+      .badge{
+        display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13px;
+        padding:4px 12px;border-radius:999px;letter-spacing:.04em;
+      }
+      @media (prefers-color-scheme: dark){ .badge{color:#0c1712} }
+      h1{
+        font-family:"Noto Serif JP",serif;font-weight:900;font-size:34px;line-height:1.3;
+        margin:12px 0 4px;letter-spacing:.02em;
+      }
+      .page-meta{color:var(--ink-soft);font-size:14px;font-weight:500}
+      .page-meta b{color:var(--accent-deep)}
+
+      /* ---------- 使い方 ---------- */
+      .howto{
+        background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:14px;
+        padding:14px 18px;margin:18px 0 26px;box-shadow:var(--shadow);
+      }
+      .howto h2{margin:0 0 6px;font-size:16px;color:var(--accent-deep)}
+      .howto ol{margin:0;padding-left:1.4em}
+      .howto li{margin:2px 0}
+      .howto .next-word{
+        display:inline-block;background:var(--accent);color:#fff;font-weight:700;border-radius:6px;
+        padding:0 8px;font-size:.92em;
+      }
+      @media (prefers-color-scheme: dark){ .howto .next-word{color:#0c1712} }
+
+      /* ---------- セクション見出し ---------- */
+      .sec-head{display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+      .sec-tag{
+        background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;border-radius:8px;
+        padding:3px 10px;white-space:nowrap;
+      }
+      .sec-head h2{font-size:21px;margin:0;font-weight:900}
+      .sec-head .pno{margin-left:auto;color:var(--ink-soft);font-size:13px;white-space:nowrap}
+
+      .card{
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;
+        padding:18px 18px 8px;margin:0 0 18px;box-shadow:var(--shadow);
+      }
+      .card p{margin:0 0 12px}
+      .def{
+        background:var(--surface2);border-radius:10px;padding:12px 16px;margin:0 0 14px;
+      }
+      .def p:last-child{margin-bottom:0}
+      .key{font-weight:900;color:var(--accent-deep)}
+      figure{margin:6px 0 14px}
+      figure svg{width:100%;height:auto;display:block}
+      figcaption{font-size:13.5px;color:var(--ink-soft);text-align:center;margin-top:6px;line-height:1.6}
+      .figbox{background:var(--surface2);border-radius:12px;padding:12px 10px 6px;max-width:640px;max-height:80vh;margin-left:auto;margin-right:auto}
+      .figbox svg{max-height:calc(80vh - 18px)}
+
+      /* スライダー */
+      .slider-row{display:flex;align-items:center;gap:12px;margin:4px 4px 10px}
+      .slider-row label{font-weight:700;font-size:14px;white-space:nowrap}
+      input[type=range]{flex:1;accent-color:var(--accent);height:32px}
+      .slider-state{font-weight:700;color:var(--accent-deep);text-align:center;font-size:15px;margin:0 0 10px}
+
+      /* ---------- 数式・矢印表記 ---------- */
+      .v{
+        display:inline-block;position:relative;padding-top:.5em;line-height:1.1;
+        font-family:"STIX Two Math","Noto Sans JP",sans-serif;
+        font-weight:700;font-style:italic;white-space:nowrap;
+      }
+      .v::before{
+        content:"";position:absolute;top:.02em;left:-.04em;right:-.04em;height:.34em;
+        background-image:var(--arrow-img);background-repeat:no-repeat;background-size:100% 100%;
+      }
+      .formula{
+        font-family:"STIX Two Math","Noto Sans JP",sans-serif;
+        text-align:center;font-size:19px;font-weight:700;letter-spacing:.03em;
+        background:var(--surface2);border-radius:10px;padding:12px 8px;margin:0 0 14px;
+      }
+      .abs{font-weight:400}
+      /* 数式フォント（TeX風）：本文全体で英数字・記号・インライン数式は STIX Two Math、日本語字形は Noto Sans JP にフォールバック */
+      body,button,input,
+      .howto,.howto h2,.howto li,.page-meta,.sec-head h2,
+      .card p,.card li,.def,.key,.prob-q,.prob-q .sub,.prob-state,
+      .step,.step p,.step h3,.answer .big,.note,
+      .summary,.summary h2,.summary li,
+      figcaption,table.comp,.slider-state,.slider-row label,
+      footer,.foot-note,.ctrl-label,.tab{
+        font-family:"STIX Two Math","Noto Sans JP",sans-serif;
+      }
+      svg text{font-family:"STIX Two Math","Noto Sans JP",sans-serif}
+
+      /* ---------- 問題カード（ヒント式） ---------- */
+      .prob{border:2px solid var(--line);transition:border-color .2s}
+      .prob.active{border-color:var(--accent)}
+      .prob-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+      .prob-tag{
+        font-weight:900;font-size:14px;border-radius:8px;padding:3px 12px;color:#fff;background:var(--blue);
+      }
+      .prob-tag.ren{background:#c2452d}
+      @media (prefers-color-scheme: dark){ .prob-tag{color:#0d141b} .prob-tag.ren{color:#1c0f0a} }
+      .prob-state{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink-soft)}
+      .dots{display:flex;gap:6px;align-items:center}
+      .dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink-soft);background:transparent}
+      .dot.on{background:var(--accent);border-color:var(--accent)}
+      .dot.ans.on{background:#2f9e4f;border-color:#2f9e4f}
+      .prob-q{font-weight:700;font-size:16.5px;margin:0 0 10px}
+      .prob-q .sub{font-weight:700}
+
+      /* ヒントの積み上げ：新しく開いたものほど上に表示（図・問題文のすぐ下に最新のヒント） */
+      .steps-wrap{display:flex;flex-direction:column-reverse}
+      .step{display:none;margin:0 0 12px;border-radius:12px;padding:12px 16px 4px;scroll-margin-bottom:130px}
+      .step.show{display:block;animation:pop .25s ease}
+      @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+      .step h3{margin:0 0 6px;font-size:14px;font-weight:900;letter-spacing:.05em}
+      .step p{margin:0 0 10px}
+      .hint{background:var(--hint-bg);border:1.5px solid var(--hint-line);color:var(--hint-ink)}
+      .hint h3{color:inherit}
+      .answer{background:var(--ans-bg);border:1.5px solid var(--ans-line);color:var(--ans-ink)}
+      .answer .big{font-size:18px;font-weight:900;text-align:center;margin:4px 0 10px}
+      .note{font-size:14px;border-top:1px dashed currentColor;padding-top:8px;margin-top:2px}
+      .prob-done{
+        display:none;text-align:center;font-weight:900;color:var(--accent-deep);
+        padding:2px 0 12px;font-size:15px;
+      }
+      .prob-done.show{display:block}
+
+      /* 成分表 */
+      table.comp{border-collapse:collapse;margin:4px auto 12px;font-size:15px}
+      table.comp th,table.comp td{border:1px solid var(--hint-line);padding:3px 10px;text-align:center}
+      table.comp th{background:rgba(0,0,0,.05)}
+      @media (prefers-color-scheme: dark){ table.comp th{background:rgba(255,255,255,.08)} }
+
+      /* ---------- タブ ---------- */
+      .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+      .tab{
+        font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
+        border:2px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:999px;padding:6px 18px;
+      }
+      .tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+      @media (prefers-color-scheme: dark){ .tab[aria-selected=true]{color:#0c1712} }
+      .tabpanel{display:none}
+      .tabpanel.show{display:block}
+
+      /* ---------- まとめ ---------- */
+      .summary{border:2px solid var(--accent);background:var(--accent-soft)}
+      .summary h2{margin:0 0 8px;font-size:18px;color:var(--accent-deep)}
+      .summary ul{margin:0;padding-left:1.3em}
+      .summary li{margin:4px 0}
+
+      /* ---------- フッター ---------- */
+      footer{margin:30px 0 10px;text-align:center}
+      .foot-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+      .back-btn{
+        display:inline-block;text-decoration:none;font-weight:700;color:var(--ink);
+        border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 26px;
+      }
+      .next-sec{
+        display:block;text-decoration:none;text-align:center;font-weight:900;font-size:18px;
+        color:#fff;background:var(--accent);border:2px solid var(--accent);border-radius:12px;
+        padding:16px 20px;margin:0 auto 14px;max-width:520px;box-shadow:var(--shadow);
+      }
+      @media (prefers-color-scheme: dark){ .next-sec{color:#0c1712} }
+      .next-sec:active{transform:scale(.99)}
+      .foot-note{color:var(--ink-soft);font-size:13px;margin-top:12px}
+
+      /* ---------- 下部固定バー ---------- */
+      .ctrl-bar{
+        position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bar-bg);
+        backdrop-filter:blur(8px);border-top:1.5px solid var(--line);
+        padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+      }
+      .ctrl-inner{max-width:780px;margin:0 auto}
+      .ctrl-label{font-size:13px;font-weight:700;color:var(--ink-soft);margin:0 0 8px;text-align:center}
+      .ctrl-label b{color:var(--accent-deep)}
+      .ctrl-btns{display:flex;gap:10px}
+      .btn{
+        font-family:inherit;cursor:pointer;border-radius:12px;font-weight:900;border:2px solid var(--line);
+        background:var(--surface);color:var(--ink);padding:12px 14px;font-size:15px;
+      }
+      .btn-next{
+        flex:1;background:var(--accent);border-color:var(--accent);color:#fff;font-size:18px;padding:12px;
+      }
+      @media (prefers-color-scheme: dark){ .btn-next{color:#0c1712} }
+      .btn-next:disabled{background:var(--surface2);border-color:var(--line);color:var(--ink-soft);cursor:default}
+      .btn:active{transform:scale(.98)}
+
+      /* SVG内の文字・線 */
+      .svg-txt{font-family:"STIX Two Math","Noto Sans JP",sans-serif;font-weight:700;fill:var(--ink)}
+      .svg-txt-soft{font-family:"STIX Two Math","Noto Sans JP",sans-serif;fill:var(--ink-soft)}
+      .grid-line{stroke:var(--line);stroke-width:1}
+
+      /* ---------- 広い画面（1024px以上）：課題カードの2段組み ---------- */
+      @media (min-width:1024px){
+        .wrap{max-width:1560px;padding:0 28px 8px}
+        .ctrl-inner{max-width:1560px}
+        /* 解説カードの図は読みやすい大きさに抑えて中央寄せ */
+        section.card:not(.prob) figure{max-width:940px;margin-left:auto;margin-right:auto}
+
+        .prob{
+          display:grid;
+          grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+          column-gap:30px;align-items:start;
+        }
+        .prob>.prob-head{grid-column:1/-1}
+        /* 左カラム：問題文＋図。右カラムが伸びても図が常に見えるよう sticky */
+        .qside{
+          grid-column:1;grid-row:2/span 3;min-width:0;
+          position:sticky;top:14px;
+        }
+        .qside figure{margin-top:0}
+
+        /* 右カラム（単独課題）：ヒント・解答は内部だけスクロール */
+        .prob>.steps-wrap{
+          grid-column:2;min-width:0;min-height:0;
+          max-height:calc(100vh - 235px);overflow-y:auto;
+          padding:2px 6px 2px 2px;
+        }
+        .prob>.prob-done{grid-column:2}
+
+        /* 右カラム（タブ式課題）：タブと小問パネルを右カラムへ */
+        .prob>.tabs{grid-column:2;margin-top:2px}
+        .prob>.tabpanel{grid-column:2;min-width:0}
+        .tabpanel .steps-wrap{
+          min-height:0;max-height:calc(100vh - 345px);overflow-y:auto;
+          padding:2px 6px 2px 2px;
+        }
+      }
+    
+      .cite{
+        background:var(--surface);border:1.5px solid var(--accent);border-left:6px solid var(--accent);
+        border-radius:8px;padding:8px 12px 4px;margin:0 0 10px;font-size:14.5px;line-height:1.75;
+      }
+      .cite-tag{
+        display:inline-block;background:var(--accent);color:#fff;font-weight:900;font-size:12px;
+        border-radius:6px;padding:1px 8px;margin:0 6px 0 0;letter-spacing:.06em;vertical-align:.1em;white-space:nowrap;
+      }
+      @media (prefers-color-scheme: dark){ .cite-tag{color:#0c1712} }
+
+      math{font-family:"STIX Two Math",serif}
+      math[display="block"]{text-align:center}
+      /* 狭幅（スマホ）での数式のはみ出し対策：広幅用 .mq-wide と狭幅用 .mq-narrow を切り替える */
+      .mq-narrow{display:none}
+      .formula{max-width:100%}
+      @media (max-width:700px){
+        .mq-wide{display:none}
+        .mq-narrow{display:block}
+        div.mq-narrow math[display="block"]{text-align:left}
+        div.mq-narrow.mq-stack math[display="block"]{text-align:center}
+        div.mq-narrow .formula.cont{margin-left:1.6em}
+        div.mq-narrow .crow{margin:0 0 .25em;text-align:left}
+        div.mq-narrow .crow:last-child{margin-bottom:0}
+        .formula{overflow-x:auto}
+      }
+      /* ＝が3つ以上つながるチェーンは全幅でも＝揃えの縦並びにする */
+      .chain .crow{margin:0 0 .25em;text-align:left}
+      .chain .crow:last-child{margin-bottom:0}
+      @media (max-width:700px){
+        .chain .crow{overflow-x:auto}
+      }
+
+      /* 図のない問題は広幅でも1カラム（全幅）で表示する */
+      @media (min-width:1024px){
+        .prob.full{display:block}
+        .prob.full .qside{position:static}
+        .prob.full>.steps-wrap{max-height:none;overflow-y:visible}
+        .prob.full .tabpanel .steps-wrap{max-height:none;overflow-y:visible}
+      }
+</style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= ヘッダー ================= -->
+      <header>
+        <span class="badge">数学C　第5章　数学的な表現の工夫</span>
+        <h1>1　データの表現方法の工夫（2）</h1>
+        <p class="page-meta">教科書 <b>p.148〜151</b>　｜　第5章 数学的な表現の工夫</p>
+      </header>
+
+      <!-- ================= 使い方 ================= -->
+      <section class="howto" aria-label="使い方">
+        <h2>このページの使い方（自習の流れ）</h2>
+        <ol>
+          <li><b>解説</b>を読んで、図でイメージをつかむ</li>
+          <li><b>例題</b>をヒントで解く ― 分からなければ下の <span class="next-word">次へ</span> でヒントを1つずつ開く</li>
+          <li><b>練習問題</b>に挑戦 ― 答えは最後のヒントのあとに出てくるよ</li>
+        </ol>
+      </section>
+
+      <!-- ================= 解説B ================= -->
+      <div class="sec-head">
+        <span class="sec-tag">解説 B</span>
+        <h2>パレート図の活用</h2>
+        <span class="pno">教科書 p.148</span>
+      </div>
+      <section class="card">
+        <p>パレート図は、問題を重点化し、効率的かつ効果的に目標を達成するために用いられ、品質管理や在庫管理などにも活用されている。</p>
+        <p>ある工場で1年間に製造された製品Xに含まれる不良品について、不良項目とその個数を調べてパレート図に表したところ、次の図[1]のような結果であったとする。</p>
+        <figure>
+          <div class="figbox">
+            <svg viewBox="0 0 608 364" role="img" aria-label="図[1] 製品Xの不良品のパレート図。汚れ100個、傷60個、割れ15個、へこみ10個、はがれ5個、その他10個（概数）。累積比率は50%、80%、87.5%、92.5%、95%、100%">
+              <rect x="82" y="34" width="430" height="230" fill="none" fill-opacity="1" stroke="var(--ink-soft)" stroke-width="1"></rect>
+              <rect x="82" y="149" width="71.7" height="115" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="121.8" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 121.8 278)">汚れ</text>
+              <rect x="153.7" y="195" width="71.7" height="69" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="193.5" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 193.5 278)">傷</text>
+              <rect x="225.3" y="246.8" width="71.7" height="17.2" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="265.2" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 265.2 278)">割れ</text>
+              <rect x="297" y="252.5" width="71.7" height="11.5" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="336.8" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 336.8 278)">へこみ</text>
+              <rect x="368.7" y="258.2" width="71.7" height="5.8" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="408.5" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 408.5 278)">はがれ</text>
+              <rect x="440.3" y="252.5" width="71.7" height="11.5" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="480.2" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 480.2 278)">その他</text>
+              <line x1="82" y1="80" x2="512" y2="80" stroke="var(--ink-soft)" stroke-width="1.1" stroke-dasharray="5 4"></line>
+              <line x1="77" y1="264" x2="82" y2="264" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="74" y="268.5" class="svg-txt" font-size="12.5" text-anchor="end">0</text>
+              <line x1="77" y1="206.5" x2="82" y2="206.5" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="74" y="211" class="svg-txt" font-size="12.5" text-anchor="end">50</text>
+              <line x1="77" y1="149" x2="82" y2="149" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="74" y="153.5" class="svg-txt" font-size="12.5" text-anchor="end">100</text>
+              <line x1="77" y1="91.5" x2="82" y2="91.5" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="74" y="96" class="svg-txt" font-size="12.5" text-anchor="end">150</text>
+              <line x1="512" y1="218" x2="517" y2="218" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="520" y="222.5" class="svg-txt" font-size="12.5">20%</text>
+              <line x1="512" y1="172" x2="517" y2="172" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="520" y="176.5" class="svg-txt" font-size="12.5">40%</text>
+              <line x1="512" y1="126" x2="517" y2="126" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="520" y="130.5" class="svg-txt" font-size="12.5">60%</text>
+              <line x1="512" y1="80" x2="517" y2="80" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="520" y="84.5" class="svg-txt" font-size="12.5">80%</text>
+              <line x1="512" y1="34" x2="517" y2="34" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="520" y="38.5" class="svg-txt" font-size="12.5">100%</text>
+              <text x="74" y="22" class="svg-txt" font-size="12.5" text-anchor="end">（個）</text>
+              <text x="520" y="22" class="svg-txt" font-size="12">（累積比率）</text>
+              <text x="86" y="22" class="svg-txt" font-size="13.5">[1]</text>
+              <polyline points="82,264 153.7,149 225.3,80 297,62.8 368.7,51.2 440.3,45.5 512,34" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linejoin="round"></polyline>
+              <circle cx="82" cy="264" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="153.7" cy="149" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="225.3" cy="80" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="297" cy="62.8" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="368.7" cy="51.2" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="440.3" cy="45.5" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="512" cy="34" r="3.8" fill="var(--orange)"></circle>
+            </svg>
+          </div>
+          <figcaption>図[1]（数値は教科書の図から読み取った概数）：汚れと傷の2項目で約 80%</figcaption>
+        </figure>
+        <p>図[1]から、「汚れ」「傷」が原因である不良品の個数は、不良品全体の約80%であることがわかる。製品Xについて不良品の個数を減らそうとするとき、「汚れ」「傷」のように、全体に占める個数の割合が大きい不良項目を改善することに優先的に取り組むのが効果的である。また、改善前後のパレート図を比較することで、その効果を確認することができる。</p>
+        <figure>
+          <div class="figbox">
+            <svg viewBox="0 0 608 364" role="img" aria-label="図[2] 汚れ・傷を重点的に改善した後のパレート図。汚れ40個、傷20個、割れ17個、へこみ10個、はがれ4個、その他9個（概数）。累積比率は40%、60%、77%、87%、91%、100%">
+              <rect x="82" y="34" width="430" height="230" fill="none" fill-opacity="1" stroke="var(--ink-soft)" stroke-width="1"></rect>
+              <rect x="82" y="172" width="71.7" height="92" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="121.8" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 121.8 278)">汚れ</text>
+              <rect x="153.7" y="218" width="71.7" height="46" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="193.5" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 193.5 278)">傷</text>
+              <rect x="225.3" y="224.9" width="71.7" height="39.1" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="265.2" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 265.2 278)">割れ</text>
+              <rect x="297" y="241" width="71.7" height="23" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="336.8" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 336.8 278)">へこみ</text>
+              <rect x="368.7" y="254.8" width="71.7" height="9.2" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="408.5" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 408.5 278)">はがれ</text>
+              <rect x="440.3" y="243.3" width="71.7" height="20.7" fill="var(--blue)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.1"></rect>
+              <text x="480.2" y="278" class="svg-txt" font-size="14" text-anchor="end" transform="rotate(-45 480.2 278)">その他</text>
+              <line x1="82" y1="80" x2="512" y2="80" stroke="var(--ink-soft)" stroke-width="1.1" stroke-dasharray="5 4"></line>
+              <line x1="77" y1="264" x2="82" y2="264" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="74" y="268.5" class="svg-txt" font-size="12.5" text-anchor="end">0</text>
+              <line x1="77" y1="149" x2="82" y2="149" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="74" y="153.5" class="svg-txt" font-size="12.5" text-anchor="end">50</text>
+              <line x1="77" y1="34" x2="82" y2="34" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="74" y="38.5" class="svg-txt" font-size="12.5" text-anchor="end">100</text>
+              <line x1="512" y1="172" x2="517" y2="172" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="520" y="176.5" class="svg-txt" font-size="12.5">40%</text>
+              <line x1="512" y1="80" x2="517" y2="80" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="520" y="84.5" class="svg-txt" font-size="12.5">80%</text>
+              <line x1="512" y1="34" x2="517" y2="34" stroke="var(--ink)" stroke-width="1.1"></line>
+              <text x="520" y="38.5" class="svg-txt" font-size="12.5">100%</text>
+              <text x="74" y="22" class="svg-txt" font-size="12.5" text-anchor="end">（個）</text>
+              <text x="520" y="22" class="svg-txt" font-size="12">（累積比率）</text>
+              <text x="86" y="22" class="svg-txt" font-size="13.5">[2]「汚れ」「傷」を重点的に改善</text>
+              <polyline points="82,264 153.7,172 225.3,126 297,86.9 368.7,63.9 440.3,54.7 512,34" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linejoin="round"></polyline>
+              <circle cx="82" cy="264" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="153.7" cy="172" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="225.3" cy="126" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="297" cy="86.9" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="368.7" cy="63.9" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="440.3" cy="54.7" r="3.8" fill="var(--orange)"></circle>
+              <circle cx="512" cy="34" r="3.8" fill="var(--orange)"></circle>
+            </svg>
+          </div>
+          <figcaption>図[2]（概数）：80% を占めるには4項目以上が必要</figcaption>
+        </figure>
+        <p>また、図[1]では、6個の項目のうち度数の大きい2個で全体の約80%を占めるが、図[2]では、80%を占めるには項目が4個以上必要であることがわかる。</p>
+        <p class="note">図の破線は 80% の位置。図[1]では2本目の棒の右端の点がほぼ破線の上にあり、図[2]では3本目の右端の点はまだ破線より下で、4本目の右端の点で初めて破線をこえる。</p>
+        <p>このように、パレート図は、どれくらいの項目数で全体に占める割合が大きくなるのかが視覚的に理解しやすい。</p>
+      </section>
+
+      <!-- ================= 解説C ================= -->
+      <div class="sec-head">
+        <span class="sec-tag">解説 C</span>
+        <h2>バブルチャート</h2>
+        <span class="pno">教科書 p.149〜151</span>
+      </div>
+      <section class="card">
+        <p>日本にあるすべての事業所・企業を対象にして、5年ごとに経済センサス-活動調査という全数調査が実施されている。次の表は、2016年（平成28年）の調査で得られたデータのうち、売上金額と付加価値額、付加価値率、企業等数について、産業分野別にまとめたものである。</p>
+        <p class="formula"><math displaystyle="true"><mtext>付加価値率</mtext><mo>=</mo><mtext>付加価値額</mtext><mo>÷</mo><mtext>売上金額</mtext></math></p>
+        <div class="def"><b>補足</b>　付加価値額とは、売上金額から原材料費や仕入費などを引いた額で、日本の経済力を表す値の1つとされている。また、企業等数は、AからRのそれぞれの産業に属する企業などの数である。</div>
+        <figure><table class="comp"><thead><tr><th>企業産業<br>小分類</th><th>売上金額<br>（兆円）</th><th>付加価値<br>額（兆円）</th><th>付加価値<br>率</th><th>企業等数<br>（千）</th></tr></thead><tbody><tr><td>A</td><td>4.3</td><td>1.0</td><td>0.23</td><td>22.1</td></tr><tr><td>B</td><td>0.7</td><td>0.2</td><td>0.29</td><td>2.8</td></tr><tr><td>C</td><td>2.0</td><td>0.7</td><td>0.35</td><td>1.3</td></tr><tr><td>D</td><td>108.5</td><td>20.8</td><td>0.19</td><td>409.5</td></tr><tr><td>E</td><td>396.3</td><td>68.8</td><td>0.17</td><td>366.1</td></tr><tr><td>F</td><td>26.2</td><td>4.0</td><td>0.15</td><td>1.0</td></tr><tr><td>G</td><td>59.9</td><td>16.0</td><td>0.27</td><td>38.2</td></tr><tr><td>H</td><td>64.8</td><td>16.7</td><td>0.26</td><td>64.7</td></tr><tr><td>I</td><td>500.8</td><td>54.2</td><td>0.11</td><td>794.8</td></tr><tr><td>J</td><td>125.1</td><td>19.2</td><td>0.15</td><td>27.4</td></tr><tr><td>K</td><td>46.1</td><td>9.5</td><td>0.21</td><td>278.7</td></tr><tr><td>L</td><td>41.5</td><td>15.2</td><td>0.37</td><td>173.9</td></tr><tr><td>M</td><td>25.5</td><td>9.6</td><td>0.38</td><td>446.5</td></tr><tr><td>N</td><td>45.7</td><td>7.7</td><td>0.17</td><td>341.6</td></tr><tr><td>O</td><td>15.4</td><td>7.2</td><td>0.47</td><td>105.8</td></tr><tr><td>P</td><td>111.5</td><td>20.7</td><td>0.19</td><td>276.2</td></tr><tr><td>Q</td><td>9.6</td><td>3.8</td><td>0.40</td><td>5.6</td></tr><tr><td>R</td><td>40.9</td><td>14.5</td><td>0.35</td><td>229.9</td></tr></tbody></table><figcaption>（総務省統計局ホームページより作成）</figcaption></figure>
+        <p>ただし、企業産業小分類のAからRの内訳は次の通りである。</p>
+        <table class="comp"><thead><tr><th>記号</th><th>企業産業小分類</th></tr></thead><tbody><tr><td>A</td><td>農業，林業</td></tr><tr><td>B</td><td>漁業</td></tr><tr><td>C</td><td>鉱業，採石業，砂利採取業</td></tr><tr><td>D</td><td>建設業</td></tr><tr><td>E</td><td>製造業</td></tr><tr><td>F</td><td>電気・ガス・熱供給・水道業</td></tr><tr><td>G</td><td>情報通信業</td></tr><tr><td>H</td><td>運輸業，郵便業</td></tr><tr><td>I</td><td>卸売業，小売業</td></tr><tr><td>J</td><td>金融業，保険業</td></tr><tr><td>K</td><td>不動産業，物品賃貸業</td></tr><tr><td>L</td><td>学術研究，専門・技術サービス業</td></tr><tr><td>M</td><td>宿泊業，飲食サービス業</td></tr><tr><td>N</td><td>生活関連サービス業，娯楽業</td></tr><tr><td>O</td><td>教育，学習支援業</td></tr><tr><td>P</td><td>医療，福祉</td></tr><tr><td>Q</td><td>複合サービス事業</td></tr><tr><td>R</td><td>サービス業（他に分類されないもの）</td></tr></tbody></table>
+      </section>
+      <section class="card">
+        <p>このデータについて、付加価値額 <math><mi>x</mi></math> 兆円と付加価値率 <math><mi>y</mi></math> の散布図をかくと、次のようになる。</p>
+        <figure>
+          <div class="figbox">
+            <svg viewBox="0 0 620 310" role="img" aria-label="付加価値額x兆円と付加価値率yの散布図。18産業の点を表の数値どおりにかいたもの。EとIは付加価値額が飛びぬけて大きい">
+              <line x1="58" y1="276" x2="58" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="92.7" y1="276" x2="92.7" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="127.3" y1="276" x2="127.3" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="162" y1="276" x2="162" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="196.7" y1="276" x2="196.7" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="231.3" y1="276" x2="231.3" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="266" y1="276" x2="266" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="300.7" y1="276" x2="300.7" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="335.3" y1="276" x2="335.3" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="370" y1="276" x2="370" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="404.7" y1="276" x2="404.7" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="439.3" y1="276" x2="439.3" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="474" y1="276" x2="474" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="508.7" y1="276" x2="508.7" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="543.3" y1="276" x2="543.3" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="578" y1="276" x2="578" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="276" x2="578" y2="276" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="251" x2="578" y2="251" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="226" x2="578" y2="226" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="201" x2="578" y2="201" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="176" x2="578" y2="176" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="151" x2="578" y2="151" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="126" x2="578" y2="126" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="101" x2="578" y2="101" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="76" x2="578" y2="76" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="51" x2="578" y2="51" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="26" x2="578" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <rect x="58" y="26" width="520" height="250" fill="none" fill-opacity="1" stroke="var(--ink-soft)" stroke-width="1"></rect>
+              <text x="58" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">0</text>
+              <text x="127.3" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">10</text>
+              <text x="196.7" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">20</text>
+              <text x="266" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">30</text>
+              <text x="335.3" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">40</text>
+              <text x="404.7" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">50</text>
+              <text x="474" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">60</text>
+              <text x="543.3" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">70</text>
+              <text x="52" y="280.5" class="svg-txt" font-size="12.5" text-anchor="end">0.00</text>
+              <text x="52" y="230.5" class="svg-txt" font-size="12.5" text-anchor="end">0.10</text>
+              <text x="52" y="180.5" class="svg-txt" font-size="12.5" text-anchor="end">0.20</text>
+              <text x="52" y="130.5" class="svg-txt" font-size="12.5" text-anchor="end">0.30</text>
+              <text x="52" y="80.5" class="svg-txt" font-size="12.5" text-anchor="end">0.40</text>
+              <text x="586" y="293" class="svg-txt" font-size="14">x</text>
+              <text x="52" y="16" class="svg-txt" font-size="14" text-anchor="end">y</text>
+              <circle cx="64.9" cy="161" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="71.9" y="165" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">A</text>
+              <circle cx="59.4" cy="131" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="66.4" y="136" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">B</text>
+              <circle cx="62.9" cy="101" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="69.9" y="105" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">C</text>
+              <circle cx="202.2" cy="181" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="208.2" y="174" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">D</text>
+              <circle cx="535" cy="191" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="521" y="185" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">E</text>
+              <circle cx="85.7" cy="201" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="72.7" y="205" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">F</text>
+              <circle cx="168.9" cy="141" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="175.9" y="138" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">G</text>
+              <circle cx="173.8" cy="146" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="180.8" y="159" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">H</text>
+              <circle cx="433.8" cy="221" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="418.8" y="216" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">I</text>
+              <circle cx="191.1" cy="201" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="179.1" y="216" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">J</text>
+              <circle cx="123.9" cy="171" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="120.9" y="162" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">K</text>
+              <circle cx="163.4" cy="91" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="170.4" y="91" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">L</text>
+              <circle cx="124.6" cy="86" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="131.6" y="90" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">M</text>
+              <circle cx="111.4" cy="191" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="118.4" y="199" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">N</text>
+              <circle cx="107.9" cy="41" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="114.9" y="45" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">O</text>
+              <circle cx="201.5" cy="181" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="208.5" y="190" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">P</text>
+              <circle cx="84.3" cy="76" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="86.3" y="68" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Q</text>
+              <circle cx="158.5" cy="101" r="3.2" fill="var(--ink)" stroke="none" stroke-width="1.4"></circle>
+              <text x="144.5" y="113" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">R</text>
+            </svg>
+          </div>
+          <figcaption>付加価値額 <math><mi>x</mi></math> 兆円と付加価値率 <math><mi>y</mi></math> の散布図</figcaption>
+        </figure>
+        <p>この散布図から、たとえば次のようなことが読み取れる。</p>
+        <div class="def"><b>1</b>　〈E 製造業〉や〈I 卸売業，小売業〉は付加価値額が他の産業よりも飛びぬけて大きい。<b>2</b>　付加価値額が増加すると、付加価値率が下がる傾向がある。</div>
+        <p>付加価値額は売上金額の影響を強く受け、各産業に属する企業等数が多いほど売上金額は大きいと推測される。上の散布図に3つ目の変量である企業等数を円の面積で表すと次のようになる。</p>
+        <p class="note">注意　3つ目の変量を円の直径の長さで表すこともある。</p>
+        <figure>
+          <div class="figbox">
+            <svg viewBox="0 0 620 310" role="img" aria-label="バブルチャート。散布図の各点に、企業等数を円の面積で表した円をかいたもの。企業等数が30万以上のD、E、I、M、Nは赤い線の円、それ以外は青い塗りの円">
+              <line x1="58" y1="276" x2="58" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="92.7" y1="276" x2="92.7" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="127.3" y1="276" x2="127.3" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="162" y1="276" x2="162" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="196.7" y1="276" x2="196.7" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="231.3" y1="276" x2="231.3" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="266" y1="276" x2="266" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="300.7" y1="276" x2="300.7" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="335.3" y1="276" x2="335.3" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="370" y1="276" x2="370" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="404.7" y1="276" x2="404.7" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="439.3" y1="276" x2="439.3" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="474" y1="276" x2="474" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="508.7" y1="276" x2="508.7" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="543.3" y1="276" x2="543.3" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="578" y1="276" x2="578" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="276" x2="578" y2="276" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="251" x2="578" y2="251" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="226" x2="578" y2="226" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="201" x2="578" y2="201" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="176" x2="578" y2="176" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="151" x2="578" y2="151" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="126" x2="578" y2="126" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="101" x2="578" y2="101" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="76" x2="578" y2="76" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="51" x2="578" y2="51" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="58" y1="26" x2="578" y2="26" stroke="var(--line)" stroke-width="1"></line>
+              <rect x="58" y="26" width="520" height="250" fill="none" fill-opacity="1" stroke="var(--ink-soft)" stroke-width="1"></rect>
+              <text x="58" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">0</text>
+              <text x="127.3" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">10</text>
+              <text x="196.7" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">20</text>
+              <text x="266" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">30</text>
+              <text x="335.3" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">40</text>
+              <text x="404.7" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">50</text>
+              <text x="474" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">60</text>
+              <text x="543.3" y="293" class="svg-txt" font-size="12.5" text-anchor="middle">70</text>
+              <text x="52" y="280.5" class="svg-txt" font-size="12.5" text-anchor="end">0.00</text>
+              <text x="52" y="230.5" class="svg-txt" font-size="12.5" text-anchor="end">0.10</text>
+              <text x="52" y="180.5" class="svg-txt" font-size="12.5" text-anchor="end">0.20</text>
+              <text x="52" y="130.5" class="svg-txt" font-size="12.5" text-anchor="end">0.30</text>
+              <text x="52" y="80.5" class="svg-txt" font-size="12.5" text-anchor="end">0.40</text>
+              <text x="586" y="293" class="svg-txt" font-size="14">x</text>
+              <text x="52" y="16" class="svg-txt" font-size="14" text-anchor="end">y</text>
+              <circle cx="433.8" cy="221" r="28.2" fill="none" stroke="#d23b3b" stroke-width="1.8"></circle>
+              <circle cx="124.6" cy="86" r="21.1" fill="none" stroke="#d23b3b" stroke-width="1.8"></circle>
+              <circle cx="202.2" cy="181" r="20.2" fill="none" stroke="#d23b3b" stroke-width="1.8"></circle>
+              <circle cx="535" cy="191" r="19.1" fill="none" stroke="#d23b3b" stroke-width="1.8"></circle>
+              <circle cx="111.4" cy="191" r="18.5" fill="none" stroke="#d23b3b" stroke-width="1.8"></circle>
+              <circle cx="123.9" cy="171" r="16.7" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="201.5" cy="181" r="16.6" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="158.5" cy="101" r="15.2" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="163.4" cy="91" r="13.2" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="107.9" cy="41" r="10.3" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="173.8" cy="146" r="8" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="168.9" cy="141" r="6.2" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="191.1" cy="201" r="5.2" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="64.9" cy="161" r="4.7" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="84.3" cy="76" r="2.4" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="59.4" cy="131" r="1.7" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="62.9" cy="101" r="1.1" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <circle cx="85.7" cy="201" r="1" fill="var(--blue)" fill-opacity="0.35" stroke="none" stroke-width="1.4"></circle>
+              <text x="71.9" y="165" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">A</text>
+              <text x="66.4" y="136" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">B</text>
+              <text x="69.9" y="105" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">C</text>
+              <text x="208.2" y="174" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">D</text>
+              <text x="521" y="185" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">E</text>
+              <text x="72.7" y="205" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">F</text>
+              <text x="175.9" y="138" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">G</text>
+              <text x="180.8" y="159" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">H</text>
+              <text x="418.8" y="216" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">I</text>
+              <text x="179.1" y="216" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">J</text>
+              <text x="120.9" y="162" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">K</text>
+              <text x="170.4" y="91" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">L</text>
+              <text x="131.6" y="90" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">M</text>
+              <text x="118.4" y="199" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">N</text>
+              <text x="114.9" y="45" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">O</text>
+              <text x="208.5" y="190" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">P</text>
+              <text x="86.3" y="68" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Q</text>
+              <text x="144.5" y="113" class="svg-txt" font-size="12.5" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">R</text>
+            </svg>
+          </div>
+          <figcaption>企業等数を円の面積で表したバブルチャート（30万以上は赤い線の円）</figcaption>
+        </figure>
+        <p class="note">注意　企業等数が30万以上のデータは赤い線の円、それ以外のデータは青い塗りの円で表している。</p>
+        <div class="def"><p>このように、3つの変量を横軸、縦軸、円の大きさで表すことで、3つの変量を1つの図で表すことができる。このような図を<span class="key">バブルチャート</span>という。</p></div>
+        <p>このバブルチャートから、たとえば、〈J 金融業，保険業〉は企業等数は多くないが、付加価値額は大きいことがわかる。すなわち、1つの企業あたりの付加価値額（売上金額）が大きいことがわかる。</p>
+        <p>バブルチャートは、3つの変量を視覚的に捉えることができる点で優れているが、円の重なりが多いと読み取りにくいことがあったり、円の大きさの細かな読み取りは難しいことがあったりする。</p>
+      </section>
+
+      <!-- ================= 練習2 ================= -->
+      <div class="sec-head">
+        <span class="sec-tag">練習</span>
+        <h2>練習問題に挑戦</h2>
+        <span class="pno">教科書 p.151</span>
+      </div>
+      <section class="card prob active" data-flow="ren2" data-label="練習2">
+        <div class="prob-head">
+          <span class="prob-tag ren">練習 2</span>
+          <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot ans"></span></div>
+          <span class="prob-state">ヒント 0 / 5</span>
+        </div>
+        <div class="qside">
+        <p class="prob-q">右のバブルチャートは、2019年における各都道府県の出生率を横軸、死亡率を縦軸、転入超過数（他都道府県からの転入者数から、他都道府県への転出者数を引いた数）の絶対値を円の面積で表したものである。ただし、転入超過数が正のデータは青い塗りの円、負のデータは黒い線の円で表している。このバブルチャートから読み取れることとして正しいものを、次の①〜③から1つ選べ。<br>① 地区Aは、出生率が死亡率を上回っており、転入超過数も正の値をとるから、人口は増加している。<br>② 出生率が死亡率を上回っているのは、地区A以外にもある。<br>③ 死亡率が出生率を上回っている都道府県のすべてで人口が減少している。</p>
+        <figure>
+          <div class="figbox">
+            <svg viewBox="0 0 330 400" role="img" aria-label="都道府県の出生率（横軸）と死亡率（縦軸）のバブルチャート。円の面積は転入超過数の絶対値で、正は青い塗りの円、負は黒い線の円。地区Aだけが出生率が死亡率を上回り、右側に離れている。出生率7〜8・死亡率9〜11付近に青い大きな円がある">
+              <line x1="66" y1="339" x2="66" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="126" y1="339" x2="126" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="186" y1="339" x2="186" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="246" y1="339" x2="246" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="306" y1="339" x2="306" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="339" x2="306" y2="339" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="294" x2="306" y2="294" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="249" x2="306" y2="249" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="204" x2="306" y2="204" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="159" x2="306" y2="159" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="114" x2="306" y2="114" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="69" x2="306" y2="69" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="24" x2="306" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <rect x="66" y="24" width="240" height="315" fill="none" fill-opacity="1" stroke="var(--ink-soft)" stroke-width="1"></rect>
+              <text x="66" y="356" class="svg-txt" font-size="12.5" text-anchor="middle">4.0</text>
+              <text x="126" y="356" class="svg-txt" font-size="12.5" text-anchor="middle">6.0</text>
+              <text x="186" y="356" class="svg-txt" font-size="12.5" text-anchor="middle">8.0</text>
+              <text x="246" y="356" class="svg-txt" font-size="12.5" text-anchor="middle">10.0</text>
+              <text x="306" y="356" class="svg-txt" font-size="12.5" text-anchor="middle">12.0</text>
+              <text x="60" y="343.5" class="svg-txt" font-size="12.5" text-anchor="end">4.0</text>
+              <text x="60" y="298.5" class="svg-txt" font-size="12.5" text-anchor="end">6.0</text>
+              <text x="60" y="253.5" class="svg-txt" font-size="12.5" text-anchor="end">8.0</text>
+              <text x="60" y="208.5" class="svg-txt" font-size="12.5" text-anchor="end">10.0</text>
+              <text x="60" y="163.5" class="svg-txt" font-size="12.5" text-anchor="end">12.0</text>
+              <text x="60" y="118.5" class="svg-txt" font-size="12.5" text-anchor="end">14.0</text>
+              <text x="60" y="73.5" class="svg-txt" font-size="12.5" text-anchor="end">16.0</text>
+              <text x="60" y="28.5" class="svg-txt" font-size="12.5" text-anchor="end">18.0</text>
+              <text x="314" y="356" class="svg-txt" font-size="14"></text>
+              <text x="60" y="14" class="svg-txt" font-size="14" text-anchor="end"></text>
+              <text x="186" y="375" class="svg-txt" font-size="13.5" text-anchor="middle">出生率（‰）</text>
+              <text x="18" y="181.5" class="svg-txt" font-size="13.5" text-anchor="middle" transform="rotate(-90 18 181.5)">死亡率（‰）</text>
+              <circle cx="174" cy="219.8" r="25.5" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="156" cy="213" r="15.3" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="150" cy="215.2" r="14.5" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="147" cy="206.2" r="8.9" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="159" cy="186" r="8.4" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="135" cy="129.7" r="7.4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="123" cy="111.8" r="6.9" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="129" cy="123" r="6.9" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="156" cy="181.5" r="6.9" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="165" cy="129.7" r="6.9" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="123" cy="107.2" r="6.3" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="144" cy="159" r="6.3" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="168" cy="172.5" r="6.3" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="93" cy="62.2" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="132" cy="109.5" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="144" cy="163.5" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="150" cy="159" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="144" cy="123" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="174" cy="120.8" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="186" cy="199.5" r="4.8" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="123" cy="152.2" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="144" cy="177" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="129" cy="168" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="144" cy="120.8" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="141" cy="107.2" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="132" cy="87" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="183" cy="154.5" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="156" cy="134.2" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="177" cy="136.5" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="186" cy="217.5" r="4" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="144" cy="163.5" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="138" cy="152.2" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="162" cy="156.8" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="132" cy="147.8" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="141" cy="138.7" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="162" cy="127.5" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="168" cy="163.5" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="138" cy="114" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="177" cy="150" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="186" cy="215.2" r="2.8" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="150" cy="186" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="141" cy="170.2" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="138" cy="145.5" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="159" cy="172.5" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="153" cy="100.5" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="156" cy="145.5" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="249" cy="231" r="3.4" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <text x="257" y="225" class="svg-txt" font-size="14" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">A</text>
+            </svg>
+          </div>
+          <figcaption>2019年の都道府県のバブルチャート（教科書の図の傾向を再現した概略図）</figcaption>
+        </figure>
+        </div>
+
+        <div class="step hint">
+          <h3>ヒント 1 ― 図の読み方を確かめる</h3>
+          <p class="cite"><span class="cite-tag">バブルチャートの読み方</span>横軸・縦軸の位置で2つの変量を、円の面積で3つ目の変量を表す。この図では円の色が転入超過数の正（青い塗り）・負（黒い線）を表す</p>
+          <p>横軸が出生率、縦軸が死亡率である。目盛りの単位は ‰ で、どちらも同じ「1000人あたり」の比率なので、大小を比べることができる。</p>
+        </div>
+        <div class="step hint">
+          <h3>ヒント 2 ― 「出生率＝死亡率」の線を考える</h3>
+          <p class="cite"><span class="cite-tag">使う考え方</span>出生率と死亡率が等しい点は、直線「出生率＝死亡率」の上に並ぶ。この直線より右下の点は 出生率＞死亡率、左上の点は 出生率＜死亡率</p>
+          <p>点 <math><mrow><mo>(</mo><mn>4.0</mn><mo>,</mo><mn>4.0</mn><mo>)</mo></mrow></math> と点 <math><mrow><mo>(</mo><mn>12.0</mn><mo>,</mo><mn>12.0</mn><mo>)</mo></mrow></math> を結ぶ直線を図に引いたつもりで見てみよう。この直線より右下にある円はどれだろうか。</p>
+        </div>
+        <div class="step hint">
+          <h3>ヒント 3 ― ① を検討する</h3>
+          <p class="cite"><span class="cite-tag">使う考え方</span>人口の増減 ＝（出生数 − 死亡数）＋（転入超過数）。自然に増えた分と、転入・転出で増えた分の両方で決まる</p>
+          <p>地区Aは直線の右下にあるので、出生率＞死亡率で、自然には人口が増える。さらに円は青い塗りなので、転入超過数も正である。両方とも増える方向なので、人口は増加している。</p>
+        </div>
+        <div class="step hint">
+          <h3>ヒント 4 ― ② を検討する</h3>
+          <p class="cite"><span class="cite-tag">使う考え方</span>出生率と死亡率が等しい点は、直線「出生率＝死亡率」の上に並ぶ。この直線より右下の点は 出生率＞死亡率、左上の点は 出生率＜死亡率</p>
+          <p>地区A以外の円は、どれも直線の左上（死亡率の方が大きい側）にある。出生率が死亡率を上回るのは地区Aだけである。</p>
+        </div>
+        <div class="step hint">
+          <h3>ヒント 5 ― ③ を検討する</h3>
+          <p class="cite"><span class="cite-tag">使う考え方</span>人口の増減 ＝（出生数 − 死亡数）＋（転入超過数）。自然に増えた分と、転入・転出で増えた分の両方で決まる</p>
+          <p>死亡率＞出生率の側にも、青い塗りの大きな円（出生率 <math><mn>7</mn></math>〜<math><mn>8</mn></math>、死亡率 <math><mn>9</mn></math>〜<math><mn>11</mn></math> 付近）がある。これらは自然には人口が減るが、転入超過数が正で大きいので、転入による増加が自然の減少を上回れば人口は増える。「すべてで減少」とはいえない。</p>
+        </div>
+        <div class="step answer">
+          <h3>解答</h3>
+          <p class="big"><span>正しいものは ①</span></p>
+          <p>「出生率＝死亡率」の直線（下の図の破線）より右下にあるのは地区Aだけである。</p>
+          <figure>
+          <div class="figbox">
+            <svg viewBox="0 0 330 400" role="img" aria-label="都道府県の出生率（横軸）と死亡率（縦軸）のバブルチャート。円の面積は転入超過数の絶対値で、正は青い塗りの円、負は黒い線の円。地区Aだけが出生率が死亡率を上回り、右側に離れている。出生率7〜8・死亡率9〜11付近に青い大きな円がある。オレンジの破線は出生率と死亡率が等しい直線">
+              <line x1="66" y1="339" x2="66" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="126" y1="339" x2="126" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="186" y1="339" x2="186" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="246" y1="339" x2="246" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="306" y1="339" x2="306" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="339" x2="306" y2="339" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="294" x2="306" y2="294" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="249" x2="306" y2="249" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="204" x2="306" y2="204" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="159" x2="306" y2="159" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="114" x2="306" y2="114" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="69" x2="306" y2="69" stroke="var(--line)" stroke-width="1"></line>
+              <line x1="66" y1="24" x2="306" y2="24" stroke="var(--line)" stroke-width="1"></line>
+              <rect x="66" y="24" width="240" height="315" fill="none" fill-opacity="1" stroke="var(--ink-soft)" stroke-width="1"></rect>
+              <text x="66" y="356" class="svg-txt" font-size="12.5" text-anchor="middle">4.0</text>
+              <text x="126" y="356" class="svg-txt" font-size="12.5" text-anchor="middle">6.0</text>
+              <text x="186" y="356" class="svg-txt" font-size="12.5" text-anchor="middle">8.0</text>
+              <text x="246" y="356" class="svg-txt" font-size="12.5" text-anchor="middle">10.0</text>
+              <text x="306" y="356" class="svg-txt" font-size="12.5" text-anchor="middle">12.0</text>
+              <text x="60" y="343.5" class="svg-txt" font-size="12.5" text-anchor="end">4.0</text>
+              <text x="60" y="298.5" class="svg-txt" font-size="12.5" text-anchor="end">6.0</text>
+              <text x="60" y="253.5" class="svg-txt" font-size="12.5" text-anchor="end">8.0</text>
+              <text x="60" y="208.5" class="svg-txt" font-size="12.5" text-anchor="end">10.0</text>
+              <text x="60" y="163.5" class="svg-txt" font-size="12.5" text-anchor="end">12.0</text>
+              <text x="60" y="118.5" class="svg-txt" font-size="12.5" text-anchor="end">14.0</text>
+              <text x="60" y="73.5" class="svg-txt" font-size="12.5" text-anchor="end">16.0</text>
+              <text x="60" y="28.5" class="svg-txt" font-size="12.5" text-anchor="end">18.0</text>
+              <text x="314" y="356" class="svg-txt" font-size="14"></text>
+              <text x="60" y="14" class="svg-txt" font-size="14" text-anchor="end"></text>
+              <text x="186" y="375" class="svg-txt" font-size="13.5" text-anchor="middle">出生率（‰）</text>
+              <text x="18" y="181.5" class="svg-txt" font-size="13.5" text-anchor="middle" transform="rotate(-90 18 181.5)">死亡率（‰）</text>
+              <line x1="66" y1="339" x2="306" y2="159" stroke="var(--orange)" stroke-width="1.8" stroke-dasharray="6 4"></line>
+              <text x="282" y="150" class="svg-txt" font-size="12" text-anchor="end" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round" style="fill:var(--orange)">出生率＝死亡率</text>
+              <circle cx="174" cy="219.8" r="25.5" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="156" cy="213" r="15.3" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="150" cy="215.2" r="14.5" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="147" cy="206.2" r="8.9" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="159" cy="186" r="8.4" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="135" cy="129.7" r="7.4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="123" cy="111.8" r="6.9" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="129" cy="123" r="6.9" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="156" cy="181.5" r="6.9" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="165" cy="129.7" r="6.9" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="123" cy="107.2" r="6.3" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="144" cy="159" r="6.3" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="168" cy="172.5" r="6.3" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="93" cy="62.2" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="132" cy="109.5" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="144" cy="163.5" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="150" cy="159" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="144" cy="123" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="174" cy="120.8" r="5.6" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="186" cy="199.5" r="4.8" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="123" cy="152.2" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="144" cy="177" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="129" cy="168" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="144" cy="120.8" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="141" cy="107.2" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="132" cy="87" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="183" cy="154.5" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="156" cy="134.2" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="177" cy="136.5" r="4.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="186" cy="217.5" r="4" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="144" cy="163.5" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="138" cy="152.2" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="162" cy="156.8" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="132" cy="147.8" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="141" cy="138.7" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="162" cy="127.5" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="168" cy="163.5" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="138" cy="114" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="177" cy="150" r="4" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="186" cy="215.2" r="2.8" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <circle cx="150" cy="186" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="141" cy="170.2" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="138" cy="145.5" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="159" cy="172.5" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="153" cy="100.5" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="156" cy="145.5" r="2.8" fill="none" stroke="var(--ink)" stroke-width="1"></circle>
+              <circle cx="249" cy="231" r="3.4" fill="var(--blue)" fill-opacity="0.32" stroke="var(--blue)" stroke-width="0.8"></circle>
+              <text x="257" y="225" class="svg-txt" font-size="14" stroke="var(--surface2)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">A</text>
+              <circle cx="249" cy="231" r="11" fill="none" stroke="var(--orange)" stroke-width="2"></circle>
+            </svg>
+          </div>
+          <figcaption>破線は「出生率＝死亡率」の直線。この直線より右下にあるのは地区A（オレンジの丸）だけ</figcaption>
+        </figure>
+          <p>① 地区Aは出生率＞死亡率で自然に人口が増え、青い塗りの円なので転入超過数も正である。よって人口は増加している。正しい。</p>
+          <p>② 出生率が死亡率を上回るのは地区Aだけである。誤り。</p>
+          <p>③ 死亡率が出生率を上回っていても、青い塗りの円の都道府県は転入超過数が正なので、転入による増加が自然の減少を上回れば人口は増える。「すべてで人口が減少している」とは読み取れない。誤り。</p>
+          <p class="note">注意　出生率、死亡率の単位 ‰ はパーミルといい、1000 分の1を単位として表した比率である。たとえば、<math><mn>8.5</mn></math>‰ は <math><mn>0.0085</mn></math> である。</p>
+        </div>
+        <p class="prob-done">練習2 クリア！　最後に「この項のポイント」で確認しよう。</p>
+      </section>
+
+      <!-- ================= まとめ ================= -->
+      <section class="card summary">
+        <h2>この項のポイント</h2>
+        <ul>
+          <li><b>パレート図の活用：</b>全体に占める割合の大きい項目を優先して改善する。改善前後のパレート図を比べると効果がわかる。</li>
+          <li><b>散布図：</b>2つの変量の関係（飛びぬけた値や、一方が増えると他方が下がる傾向など）を読み取る。</li>
+          <li><b>バブルチャート：</b>横軸・縦軸・円の大きさで3つの変量を1つの図に表す。円の重なりや大きさの細かな読み取りには注意する。</li>
+        </ul>
+      </section>
+      <!-- ================= フッター ================= -->
+      <footer>
+        <a class="next-sec" href="hyogen-3.html">次へ：2 行列による表現（1） →</a>
+        <div class="foot-btns">
+          <a class="back-btn" href="hyogen.html" id="backToTop">← トップページに戻る</a>
+          <a class="back-btn" href="index.html">Nanryo mathematics portal に戻る</a>
+        </div>
+        <p class="foot-note">数学C 第5章 数学的な表現の工夫 ｜ 1 データの表現方法の工夫（2）（教科書 p.148〜151）</p>
+      </footer>
+    </div>
+
+    <!-- ================= 下部固定バー ================= -->
+    <div class="ctrl-bar">
+      <div class="ctrl-inner">
+        <p class="ctrl-label">いまの課題：<b id="ctrlLabel">練習2</b>　―　「次へ」でヒントを1つずつ開こう</p>
+        <div class="ctrl-btns">
+          <button class="btn" id="btnReset" type="button">最初からやり直す</button>
+          <button class="btn btn-next" id="btnNext" type="button">次へ ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function(){
+        "use strict";
+
+        /* ---------- ヒント式フロー（vectors-1 と同じ処理を、ページ内の全課題に適用） ---------- */
+        var flows = {};   // flowId -> {root, steps, dots, stateEl, doneEl, idx, label}
+        var activeId = 'ren2';
+
+        function registerFlow(root){
+          var id = root.getAttribute('data-flow');
+          var steps = Array.prototype.slice.call(root.querySelectorAll(':scope > .step'));
+          /* ステップ群をラッパーに移し、column-reverse で「新しいものほど上」に並べる */
+          if (steps.length){
+            var wrap = document.createElement('div');
+            wrap.className = 'steps-wrap';
+            root.insertBefore(wrap, steps[0]);
+            steps.forEach(function(s){ wrap.appendChild(s); });
+          }
+          var head = root.querySelector(':scope > .prob-head');
+          var dots = head ? Array.prototype.slice.call(head.querySelectorAll('.dot')) : [];
+          var stateEl = head ? head.querySelector('.prob-state') : null;
+          var doneEl = root.querySelector(':scope > .prob-done');
+          flows[id] = {
+            id: id, root: root, steps: steps, dots: dots, stateEl: stateEl,
+            doneEl: doneEl, idx: 0, label: root.getAttribute('data-label') || id,
+            hintTotal: steps.filter(function(s){ return s.classList.contains('hint'); }).length
+          };
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('[data-flow]'), registerFlow);
+
+        var btnNext = document.getElementById('btnNext');
+        var btnReset = document.getElementById('btnReset');
+        var ctrlLabel = document.getElementById('ctrlLabel');
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.prob'));
+
+        function refreshFlow(f){
+          f.steps.forEach(function(s, i){ s.classList.toggle('show', i < f.idx); });
+          f.dots.forEach(function(d, i){ d.classList.toggle('on', i < f.idx); });
+          if (f.stateEl){
+            if (f.idx === 0) f.stateEl.textContent = 'ヒント 0 / ' + f.hintTotal;
+            else if (f.idx <= f.hintTotal) f.stateEl.textContent = 'ヒント ' + f.idx + ' / ' + f.hintTotal;
+            else f.stateEl.textContent = '解答を表示済み';
+          }
+          if (f.doneEl) f.doneEl.classList.toggle('show', f.idx >= f.steps.length);
+        }
+        function refreshBar(){
+          var f = flows[activeId];
+          ctrlLabel.textContent = f.label;
+          if (f.idx >= f.steps.length){
+            btnNext.disabled = true;
+            btnNext.textContent = 'ぜんぶ開いたよ ✓';
+          } else if (f.idx === f.hintTotal){
+            btnNext.disabled = false;
+            btnNext.textContent = '解答を見る ▶';
+          } else {
+            btnNext.disabled = false;
+            btnNext.textContent = '次へ ▶（ヒント ' + (f.idx + 1) + '）';
+          }
+          cards.forEach(function(card){
+            card.classList.toggle('active', card === f.root || card.contains(f.root));
+          });
+        }
+        function setActive(id){
+          if (!flows[id]) return;
+          activeId = id;
+          refreshBar();
+        }
+
+        btnNext.addEventListener('click', function(){
+          var f = flows[activeId];
+          if (f.idx >= f.steps.length) return;
+          f.idx += 1;
+          refreshFlow(f);
+          refreshBar();
+          var shown = f.steps[f.idx - 1];
+          if (shown) shown.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+        btnReset.addEventListener('click', function(){
+          var f = flows[activeId];
+          f.idx = 0;
+          refreshFlow(f);
+          refreshBar();
+          f.root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        });
+
+        /* カードを触ったら、その課題（表示中のタブ）を操作対象にする */
+        cards.forEach(function(card){
+          card.addEventListener('click', function(){
+            if (card.getAttribute('data-flow')){
+              setActive(card.getAttribute('data-flow'));
+            } else {
+              var visible = card.querySelector('.tabpanel.show');
+              if (visible) setActive(visible.getAttribute('data-flow'));
+            }
+          });
+        });
+
+        /* ---------- タブ切り替え ---------- */
+        Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(tab){
+          tab.addEventListener('click', function(){
+            var card = tab.closest('.prob');
+            if (!card) return;
+            Array.prototype.forEach.call(card.querySelectorAll('.tab'), function(t){
+              t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+            });
+            var target = tab.getAttribute('data-tab');
+            Array.prototype.forEach.call(card.querySelectorAll('.tabpanel'), function(p){
+              p.classList.toggle('show', p.id === 'panel-' + target);
+            });
+            setActive(target);
+          });
+        });
+
+        Object.keys(flows).forEach(function(id){ refreshFlow(flows[id]); });
+        refreshBar();
+      })();
+    </script>
+<script>
+(function(){try{
+  if(/[?&]nocount=1/.test(location.search)){try{localStorage.setItem('np_nocount','1');}catch(e){}}
+  try{if(localStorage.getItem('np_nocount')==='1')return;}catch(e){}
+  var page=location.pathname.split('/').pop()||'index.html';
+  var d=new Date();
+  var day=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  var key='np_seen_'+page+'_'+day;var first='1';
+  try{if(localStorage.getItem(key)){first='0';}else{localStorage.setItem(key,'1');}}catch(e){}
+  var img=new Image();
+  img.src='https://script.google.com/macros/s/AKfycbwX7COlhh9f5-mEHop2Dg-PRXDljPye5GvmRg-uom9SWdiqezoSbmRyFwekHesfsAhV/exec'
+    +'?page='+encodeURIComponent(page)
+    +'&title='+encodeURIComponent(document.title)
+    +'&u='+first;
+}catch(e){}})();
+</script>
+  </body>
+</html>
